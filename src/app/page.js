@@ -6,6 +6,7 @@ import credStuffingPic from '../assets/images/cred_stuffing_cover.webp'
 import islandAiPic from '../assets/images/island_ai.jpg'
 import aiPlaybookPic from '../assets/images/island_ai_playbook_cover.jpg'
 import buyersGuidePic from '../assets/images/island_buyers_guide_cover.jpg'
+import jeopardyPic from '../assets/images/jeopardy_bot.png'
 import Hero from '@/components/hero'
 import Stats from '@/components/stats'
 import Item from '@/components/item'
@@ -136,6 +137,22 @@ export default async function Home() {
           >
             <p>Built as a small proof of concept, Chtr.ai is chatroom app with a twist — all chatrooms include AI participants. Powered by OpenAI&apos;s ChatGPT, each bot has a personality and background, and they converse with eachother and human participants seamlessly.</p>
           </Item> */}
+          <Item
+          number='02'
+          title='Jeopardy Bot'
+          image={jeopardyPic}
+          imgAlt='Illustration of a game show board next to a phone chatting with JeopardyBot, where Claude accepts a disputed answer'
+          link={'https://t.me/Jeopardy_Practice_Bot'}
+          linkText='Play on Telegram'
+          details={[
+            { label: 'Type', value: 'Telegram bot' },
+            { label: 'Archive', value: 'Every clue since 1983' },
+            { label: 'Judge', value: 'Claude' },
+          ]}
+          >
+            <p><a href="https://t.me/Jeopardy_Practice_Bot" className='font-semibold text-vc-teal underline decoration-2 underline-offset-4 hover:text-white'>Jeopardy Bot</a> is a Telegram bot for practicing Jeopardy! with every clue from the show going back to 1983. Most trivia apps stick to multiple choice because free-text answers are hard to grade reliably. Here you type your response, and if the bot marks you wrong, you can dispute it. Claude reviews the dispute and makes the call.</p>
+            <p className='mt-4'>I grew up watching Jeopardy! with my grandparents and now watch it with my wife, but I could never find a trivia app that scratched the same itch, so I built one over a weekend. Think you can jailbreak the judge? <a href="https://www.linkedin.com/in/andrewpakers/recent-activity/all/" className='font-semibold text-vc-teal underline decoration-2 underline-offset-4 hover:text-white'>Let me know on LinkedIn</a>.</p>
+          </Item>
           <Item
           number='01'
           title='BCBA Hour Tracker'
