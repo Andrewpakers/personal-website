@@ -34,7 +34,7 @@ function SocialMenu({ onPick }) {
                 <span>Contacts</span>
                 <span>{socials.length}/{socials.length}</span>
             </div>
-            <ul>
+            <ul className="bg-vc-ink/80 backdrop-blur-md">
                 {socials.map((social) => (
                     <li key={social.label}>
                         <a href={social.href} onClick={onPick} className="menu-row group">
