@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@mdx-js/loader": "^2.3.0",
     "@next/mdx": "^13.4.9",
     "@vercel/analytics": "^1.0.1",
     "autoprefixer": "10.4.14",
@@ -25,5 +26,8 @@
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.9",
     "daisyui": "^3.1.9"
+  },
+  "engines": {
+    "node": "26.x"
   }
 }
