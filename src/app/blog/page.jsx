@@ -1,6 +1,6 @@
 import getPosts from "@/lib/posts";
-import Image from "next/image";
-import Link from "next/link";
+import PageBanner from "@/components/pageBanner";
+import PostCard from "@/components/postCard";
 
 export async function generateMetadata() {
     return {
@@ -31,30 +31,27 @@ export async function generateMetadata() {
 
 export default async function Blog() {
     const posts = await getPosts();
-    const orderedPosts = posts.sort((a, b) => {
+    const orderedPosts = posts.filter(Boolean).sort((a, b) => {
         return new Date(b.date) - new Date(a.date);
     });
-    const renderedPosts = orderedPosts.map((post, index) => {
-        return (
-            <div className=" mt-10 max-sm:w-[340px] rounded-[10px] border-solid border-primary border-[2px] bg-[#e8e4e6] h-[480px] w-96 p-6 max-w-96" key={index}>
-                <Link href={`/blog/${post?.slug}`} className="flex flex-col gap-4 justify-center items-center">
-                    <Image src={post?.shareImg} alt={post?.title} width={280} height={280} className='rounded-[10px]' />
-                    <div className="flex flex-col">
-                        <span className=" font-bold">{post?.title}</span>
-                        <span className="text-sm font-light">{post?.date}</span>
-                        <span className="text-sm font-light">{post?.author}</span>
-                    </div>
-                    <span className="">{post?.description}</span>
-                </Link>
-            </div>
-        );
-    });
+    const renderedPosts = orderedPosts.map((post, index) => (
+        <PostCard post={post} index={index} key={post.slug} />
+    ));
     return (
-        <div className="w-full max-w-[1250px] mt-10">
-            <h1 className="text-4xl font-bold">Blog</h1>
-            <div className="flex flex-wrap gap-10">
+        <main className="w-full">
+            <PageBanner kicker="Latest dispatches" title="Blog" tagline="straight from the source">
+                <p className="mt-8 max-w-xl bg-black/60 px-5 py-4 text-lg leading-snug text-white backdrop-blur-sm [text-shadow:0_2px_0_#000]">
+                    <span className="font-ui font-bold uppercase tracking-wider text-vc-pink">Andrew: </span>
+                    Notes on cybersecurity, AI and marketing.
+                </p>
+                <div className="mt-6 inline-flex items-center gap-3 bg-black px-4 py-1.5 font-ui text-sm font-semibold uppercase tracking-[0.2em] text-vc-teal">
+                    Stories collected
+                    <span className="text-white">{orderedPosts.length}/{orderedPosts.length}</span>
+                </div>
+            </PageBanner>
+            <div className="mx-auto mt-16 grid max-w-[1300px] gap-10 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3">
                 {renderedPosts}
             </div>
-        </div>
+        </main>
     );
 }
