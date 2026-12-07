@@ -3,12 +3,14 @@ import SSEPic from '../assets/images/SSE_Assessment.png'
 import bcbapic from '../assets/images/bcbahourtracker.png'
 import brokenAuthPic from '../assets/images/broken_auth_cover.webp'
 import credStuffingPic from '../assets/images/cred_stuffing_cover.webp'
+import islandAiPic from '../assets/images/island_ai.jpg'
+import aiPlaybookPic from '../assets/images/island_ai_playbook_cover.jpg'
+import buyersGuidePic from '../assets/images/island_buyers_guide_cover.jpg'
 import Hero from '@/components/hero'
 import Stats from '@/components/stats'
 import Item from '@/components/item'
 import Blade from '@/components/blade'
 import Content from '@/components/content'
-import ContentVideo from '@/components/contentVideo'
 import PostCard from '@/components/postCard'
 import getPosts from '@/lib/posts'
 
@@ -33,16 +35,6 @@ export async function generateMetadata() {
           type: 'website',
       }
   }
-}
-
-const videoProps = {
-  opts: {
-    height: '350',
-    width: '600',
-    playerVars: {
-      autoplay: 0,
-    },
-  },
 }
 
 export default async function Home() {
@@ -104,6 +96,33 @@ export default async function Home() {
       tagline='on the record'>
         <div className='grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3'>
           <Content
+          image={islandAiPic}
+          imgAlt='Island Enterprise AI product page image of office chairs scattered across green hills beside a pond'
+          link={'https://www.island.io/product/ai'}
+          linkText='Explore Island AI'
+          label='Product page'
+          tilt={1.2}
+          text={'Island AI governs every human and AI agent on one platform: block prompt injections, track AI spend and keep a single audit trail.'}
+          />
+          <Content
+          image={aiPlaybookPic}
+          imgAlt='Cover of the ebook AI Playbook for Security Teams by Island'
+          link={'https://www.island.io/product/ai/ai-playbook-for-security-teams'}
+          linkText='Read the playbook'
+          label='Playbook'
+          tilt={-1}
+          text={"Legacy security tools weren't built for agents. This playbook maps the nine AI entry points, closes visibility and control gaps, and shows how to say yes to AI at scale."}
+          />
+          <Content
+          image={buyersGuidePic}
+          imgAlt="Cover of The Enterprise Browser Buyer's Guide by Island"
+          link={'https://www.island.io/buyers-guide'}
+          linkText='Read the guide'
+          label="Buyer's guide"
+          tilt={0.7}
+          text={'What to evaluate, what to ask and how to choose the right enterprise browser, with the key capabilities and tradeoffs experts weigh.'}
+          />
+          <Content
           image={credStuffingPic}
           imgAlt='Screenshot of the cover of a PDF titled Credential Stuffing Attacks: What Are They and How to Combat Them'
           link={'https://auth0.com/resources/whitepapers/credential-stuffing-attacks/'}
@@ -128,20 +147,6 @@ export default async function Home() {
           tilt={-0.8}
           text={'Broken Authentication is the second most critical security risk to applications, according to OWASP. Learn how to prevent it.'}
           />
-        </div>
-        <div className='mt-24'>
-          <h3 className='mb-8 flex items-center gap-4 font-ui text-2xl font-bold uppercase tracking-[0.2em] text-white'>
-            <span className='h-3 w-3 animate-pulse rounded-full bg-vc-blood' />
-            Video Content
-          </h3>
-          <div className='max-w-3xl'>
-            <ContentVideo
-            videoID={'EiQ7JfmNMWU'}
-            channel='Kubernetes security'
-            text={'Kubernetes is a lynchpin for the majority of container deployments, but it is also a major target for attackers'}
-            videoProps={videoProps}
-            />
-          </div>
         </div>
       </Blade>
 
