@@ -134,17 +134,11 @@ export default async function Home() {
             <span className='h-3 w-3 animate-pulse rounded-full bg-vc-blood' />
             Video Content
           </h3>
-          <div className='grid gap-10 lg:grid-cols-2'>
+          <div className='max-w-3xl'>
             <ContentVideo
             videoID={'EiQ7JfmNMWU'}
             channel='Kubernetes security'
             text={'Kubernetes is a lynchpin for the majority of container deployments, but it is also a major target for attackers'}
-            videoProps={videoProps}
-            />
-            <ContentVideo
-            videoID={'feP745bb0YQ'}
-            channel='Cisco Stealthwatch Cloud'
-            text={'Cisco Stealthwatch Cloud provides visibility and threat detection across your public cloud, private network, and hybrid environment.'}
             videoProps={videoProps}
             />
           </div>
