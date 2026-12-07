@@ -11,6 +11,7 @@ import Stats from '@/components/stats'
 import Item from '@/components/item'
 import Blade from '@/components/blade'
 import Content from '@/components/content'
+import Discipline from '@/components/discipline'
 import PostCard from '@/components/postCard'
 import getPosts from '@/lib/posts'
 
@@ -37,6 +38,47 @@ export async function generateMetadata() {
   }
 }
 
+const disciplines = [
+  {
+    slug: 'analyst-relations',
+    title: 'Analyst Relations',
+    imgAlt: 'Illustration of a rooftop billboard charting a climb into the leader quadrant at sunset',
+    text: 'Briefing industry analysts, preparing for evaluations and turning their research into proof points sellers can use.',
+  },
+  {
+    slug: 'messaging',
+    title: 'Messaging',
+    imgAlt: 'Illustration of a neon speech bubble sign on an art deco hotel at night',
+    text: 'Positioning and messaging that turn technical capability into a story buyers understand and sellers repeat.',
+  },
+  {
+    slug: 'seller-enablement',
+    title: 'Seller Enablement',
+    imgAlt: 'Illustration of a planning corkboard with photos, sticky notes and red string above a briefcase',
+    text: 'Pitch decks, battlecards, demos and training that give the field what it needs to win deals.',
+  },
+  {
+    slug: 'product-launches',
+    title: 'Product Launches',
+    imgAlt: 'Illustration of a rocket lifting off from a palm-lined beach at sunset',
+    text: 'Taking products from roadmap to market, with product, sales, PR and demand gen moving together through launch day.',
+  },
+  {
+    slug: 'competitive-analysis',
+    title: 'Competitive Analysis',
+    imgAlt: 'Illustration of two supercars racing toward a checkered finish line',
+    text: 'Tracking the competition and building the intel, battlecards and win/loss insight that show where we win.',
+  },
+  {
+    slug: 'content-creation',
+    title: 'Content Creation',
+    imgAlt: 'Illustration of a film camera and clapperboard on a beach at golden hour',
+    text: "Whitepapers, buyer's guides, playbooks, blogs and video, written for the people who buy security.",
+  },
+]
+
+const tilts = [-1, 0.8, -0.6, 0.6, -0.9, 1]
+
 export default async function Home() {
   const posts = await getPosts();
   const orderedPosts = posts.filter(Boolean).sort((a, b) => {
@@ -56,6 +98,27 @@ export default async function Home() {
       tagline='ten years in'
       className='!mt-20'>
         <Stats />
+      </Blade>
+
+      <Blade
+      id='product-marketing'
+      kicker='Abilities'
+      title='Product Marketing'
+      tagline='the day job'>
+        <div className='grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3'>
+          {disciplines.map((discipline, index) => (
+            <Discipline
+            key={discipline.slug}
+            number={String(index + 1).padStart(2, '0')}
+            title={discipline.title}
+            image={`/art/pm-${discipline.slug}.svg`}
+            imgAlt={discipline.imgAlt}
+            tilt={tilts[index]}
+            >
+              {discipline.text}
+            </Discipline>
+          ))}
+        </div>
       </Blade>
 
       <Blade

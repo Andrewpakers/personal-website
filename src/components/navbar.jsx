@@ -9,6 +9,7 @@ import { socials } from "@/lib/site";
 
 const tabs = [
     { label: 'Home', href: '/', match: (path) => path === '/' },
+    { label: 'Marketing', href: '/#product-marketing' },
     { label: 'Projects', href: '/#projects' },
     { label: 'Content', href: '/#content' },
     { label: 'Blog', href: '/blog', match: (path) => path.startsWith('/blog') },
@@ -86,7 +87,7 @@ function Navbar() {
                         <Logo size="sm" />
                     </Link>
 
-                    <ul className="ml-auto hidden items-stretch gap-1 md:flex">
+                    <ul className="ml-auto hidden items-stretch gap-1 lg:flex">
                         {tabs.map((tab) => {
                             const active = tab.match?.(pathname);
                             return (
@@ -125,11 +126,11 @@ function Navbar() {
                         </li>
                     </ul>
 
-                    <Hud className="ml-auto hidden sm:flex md:ml-6" />
+                    <Hud className="ml-auto hidden sm:flex lg:ml-6" />
 
                     <button
                         type="button"
-                        className="ml-auto grid h-11 w-11 place-items-center border-[3px] border-white/80 bg-black/50 text-white sm:ml-4 md:hidden"
+                        className="ml-auto grid h-11 w-11 place-items-center border-[3px] border-white/80 bg-black/50 text-white sm:ml-4 lg:hidden"
                         aria-expanded={mobileOpen}
                         aria-controls="mobile-menu"
                         aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -145,7 +146,7 @@ function Navbar() {
             </div>
 
             {mobileOpen && (
-                <div id="mobile-menu" className="animate-fadeInBottom border-b-[3px] border-vc-ink bg-vc-ink/95 px-4 pb-6 pt-4 backdrop-blur-md md:hidden">
+                <div id="mobile-menu" className="animate-fadeInBottom border-b-[3px] border-vc-ink bg-vc-ink/95 px-4 pb-6 pt-4 backdrop-blur-md lg:hidden">
                     <div className="flex justify-between bg-black px-4 py-1.5 font-ui text-sm font-semibold uppercase tracking-wider text-vc-pink">
                         <span>Pause Menu</span>
                         <span>Map</span>
