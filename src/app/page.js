@@ -163,7 +163,6 @@ export default async function Home() {
           ]}
           >
             <p><a href="https://t.me/Jeopardy_Practice_Bot" className='font-semibold text-vc-teal underline decoration-2 underline-offset-4 hover:text-white'>Jeopardy Bot</a> is a Telegram bot for practicing Jeopardy! with every clue from the show going back to 1983. Most trivia apps stick to multiple choice because free-text answers are hard to grade reliably. Here you type your response, and if the bot marks you wrong, you can dispute it. Claude reviews the dispute and makes the call.</p>
-            <p className='mt-4'>I grew up watching Jeopardy! with my grandparents and now watch it with my wife, but I could never find a trivia app that scratched the same itch, so I built one over a weekend. Think you can jailbreak the judge? <a href="https://www.linkedin.com/in/andrewpakers/recent-activity/all/" className='font-semibold text-vc-teal underline decoration-2 underline-offset-4 hover:text-white'>Let me know on LinkedIn</a>.</p>
           </Item>
         </div>
       </Blade>
