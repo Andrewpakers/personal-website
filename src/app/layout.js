@@ -24,19 +24,18 @@ export const metadata = {
     siteName: 'Andrew Akers',
     images: [
     {
-        url: '/profile.jpeg',
-        width: 800,
-        height: 600,
-    },
-    {
-        url: '/profile.jpeg',
-        width: 1800,
-        height: 1600,
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Andrew Akers, drawn as a Vice City game character in front of a sunset skyline',
     },
     ],
     locale: 'en_US',
     type: 'website',
-  }
+  },
+  twitter: {
+    card: 'summary_large_image',
+  },
 }
 
 export default function RootLayout({ children }) {
