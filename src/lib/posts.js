@@ -24,6 +24,11 @@ const posts = await fs.readdir(path.resolve(process.cwd(), 'src', 'posts'));
             components: mdxComponents,
             options: {
                 parseFrontmatter: true,
+                // next-mdx-remote 6 strips JavaScript expressions by default
+                // (CVE-2026-0969). These posts are trusted files from this repo
+                // and pass props like src={'...'} and images={[...]}, so allow
+                // JS but keep blockDangerousJS (eval, process, require...) on.
+                blockJS: false,
             },
           })
         const data = frontmatter;
