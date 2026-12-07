@@ -1,60 +1,182 @@
+'use client'
 import Link from "next/link";
-export function LoadingNavbar() {
-    <div className="h-[68]" />
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import Logo from "./logo";
+import Hud from "./hud";
+import { socials } from "@/lib/site";
+
+const tabs = [
+    { label: 'Home', href: '/', match: (path) => path === '/' },
+    { label: 'Projects', href: '/#projects' },
+    { label: 'Content', href: '/#content' },
+    { label: 'Blog', href: '/blog', match: (path) => path.startsWith('/blog') },
+];
+
+function ChevronDown({ className = '' }) {
+    return (
+        <svg viewBox="0 0 20 20" fill="currentColor" className={'h-4 w-4 ' + className} aria-hidden="true">
+            <path fillRule="evenodd" d="M5.2 7.2a1 1 0 011.4 0L10 10.6l3.4-3.4a1 1 0 111.4 1.4l-4.1 4.1a1 1 0 01-1.4 0L5.2 8.6a1 1 0 010-1.4z" clipRule="evenodd" />
+        </svg>
+    );
+}
+
+// The social list is drawn like an in-game interaction menu.
+function SocialMenu({ onPick }) {
+    return (
+        <div className="w-72 border-[3px] border-vc-ink shadow-panel">
+            <div className="relative h-20 overflow-hidden">
+                <Image src="/art/causeway.svg" alt="" fill unoptimized className="object-cover" />
+                <span className="absolute inset-0 grid place-items-center font-script text-5xl text-white drop-shadow-[3px_3px_0_#0a0416]">Social</span>
+            </div>
+            <div className="flex justify-between bg-black px-4 py-1.5 font-ui text-sm font-semibold uppercase tracking-wider text-vc-teal">
+                <span>Contacts</span>
+                <span>{socials.length}/{socials.length}</span>
+            </div>
+            <ul>
+                {socials.map((social) => (
+                    <li key={social.label}>
+                        <a href={social.href} onClick={onPick} className="menu-row group">
+                            <span>{social.label}</span>
+                            <span className="font-sans text-xs normal-case tracking-normal text-white/60 group-hover:text-vc-ink/70">{social.handle}</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
 }
 
 function Navbar() {
+    const pathname = usePathname() || '/';
+    const [socialOpen, setSocialOpen] = useState(false);
+    const [mobileOpen, setMobileOpen] = useState(false);
+    const socialRef = useRef(null);
+
+    useEffect(() => {
+        setSocialOpen(false);
+        setMobileOpen(false);
+    }, [pathname]);
+
+    useEffect(() => {
+        const onKey = (e) => {
+            if (e.key === 'Escape') {
+                setSocialOpen(false);
+                setMobileOpen(false);
+            }
+        };
+        const onClick = (e) => {
+            if (socialRef.current && !socialRef.current.contains(e.target)) setSocialOpen(false);
+        };
+        document.addEventListener('keydown', onKey);
+        document.addEventListener('mousedown', onClick);
+        return () => {
+            document.removeEventListener('keydown', onKey);
+            document.removeEventListener('mousedown', onClick);
+        };
+    }, []);
+
     return (
-        <div className="animate-fadeIn max-sm:-translate-y-2 sm:max-lg:mt-5 border-b-[3px] border-primary ml-7 sm:ml-9 navbar bg-base-100 max-w-[1300px] lg:h-24 p-0 pr-4">
-            <div className="navbar-start h-full">
-                    <div className="h-full flex items-end overflow-hidden max-sm:translate-y-[11px]">
-                        <div className="bg-secondary animate-fadeInTop 
-                        border-solid border-primary border-x-[3px] border-t-[3px] 
-                        px-1 py-1 sm:px-4 sm:py-5">
-                            <Link className="font-medium normal-case text-lg sm:text-2xl text-primary whitespace-nowrap" href="/">Andrew Akers</Link>
-                        </div>
-                    </div>
-            </div>
-            <div className="navbar-center hidden lg:flex">
-            
-            </div>
-            <div className="navbar-end">
-                <ul className="animate-fadeInRight menu menu-horizontal px-1 hidden sm:flex flex-nowrap">
-                    <li className=""><Link className="hover:underline text-lg" href="/blog">Blog</Link></li>
-                    <li tabIndex={0}>
-                        <details className="">
-                        <summary className="hover:underline text-lg focus:outline-none focus-within:outline-none">Social</summary>
-                        <ul className="shadow-none rounded-none ">
-                            <li className="rounded-none border-solid border-primary border-[3px]"><Link className="hover:underline" href="https://www.linkedin.com/in/andrewpakers/">LinkedIn</Link></li>
-                            <li className="rounded-none border-solid border-primary border-b-[3px] border-x-[3px]"><Link className="hover:underline" href="https://github.com/Andrewpakers/">GitHub</Link></li>
-                            <li className="rounded-none border-solid border-primary border-b-[3px] border-x-[3px]"><Link className="hover:underline" href="https://bsky.app/profile/apa.bsky.social">Bluesky</Link></li>
-                            <li className="rounded-none border-solid border-primary border-b-[3px] border-x-[3px]"><Link className="hover:underline" href="https://infosec.exchange/@andrewpakers">Mastodon</Link></li>
-                        </ul>
-                        </details>
-                    </li>
-                </ul>
-                <div className="max-sm:translate-y-1 dropdown dropdown-end animate-fadeInRight">
-                    <label tabIndex={0} className="btn btn-ghost sm:hidden">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /></svg>
-                    </label>
-                    <ul tabIndex={0} className="menu menu-sm dropdown-content mt-2 z-[1] bg-base-100 rounded-none
-                         p-0 w-screen">
-                        <li className="bg-base-100 rounded-none border-solid border-primary border-[3px]"><Link className="active:bg-base-100 " href="/blog">Blog</Link></li>
-                        <li>
-                        <details className="dropdown open:w-[calc(100vw-0.1px)]">
-                            <summary id="socialList" className=" marker:bg-base-100 max-w-screen bg-base-100 rounded-none border-solid border-primary border-b-[3px] border-x-[3px]" href="">Social</summary>
-                            <ul tabIndex={1} className="p-0 w-screen -translate-x-4">
-                                <li className="bg-base-100 rounded-none border-solid border-primary border-b-[3px] border-x-[3px]"><Link className="" href="https://github.com/Andrewpakers">GitHub</Link></li>
-                                <li className="bg-base-100 rounded-none border-solid border-primary border-b-[3px] border-x-[3px]"><Link className="" href="https://www.linkedin.com/in/andrewpakers/">LinkedIn</Link></li>
-                                <li className="bg-base-100 rounded-none border-solid border-primary border-b-[3px] border-x-[3px]"><Link className="" href="https://bsky.app/profile/apa.bsky.social">Bluesky</Link></li>
-                                <li className="bg-base-100 rounded-none border-solid border-primary border-b-[3px] border-x-[3px]"><Link className="" href="https://infosec.exchange/@andrewpakers">Mastodon</Link></li>
-                            </ul>
-                        </details>
+        <header className="sticky top-0 z-50 animate-fadeIn">
+            <div className="h-1 bg-sunset-x" />
+            <div className="border-b-[3px] border-vc-ink bg-vc-ink/80 backdrop-blur-md">
+                <nav className="mx-auto flex h-[var(--nav-h)] max-w-[1400px] items-center gap-4 px-4 sm:px-6" aria-label="Main">
+                    <Link href="/" aria-label="Andrew Akers, home" className="shrink-0 transition-transform hover:-rotate-2 hover:scale-105">
+                        <Logo size="sm" />
+                    </Link>
+
+                    <ul className="ml-auto hidden items-stretch gap-1 md:flex">
+                        {tabs.map((tab) => {
+                            const active = tab.match?.(pathname);
+                            return (
+                                <li key={tab.label}>
+                                    <Link
+                                        href={tab.href}
+                                        aria-current={active ? 'page' : undefined}
+                                        className={'block px-4 py-2 font-ui text-[1.05rem] font-semibold uppercase tracking-wider transition-colors '
+                                            + (active
+                                                ? 'bg-white text-vc-ink shadow-[inset_0_4px_0_#ff4f9a]'
+                                                : 'bg-black/60 text-white/90 shadow-[inset_0_4px_0_rgba(255,255,255,0.08)] hover:bg-white/[0.15] hover:text-white')}
+                                    >
+                                        {tab.label}
+                                    </Link>
+                                </li>
+                            );
+                        })}
+                        <li ref={socialRef} className="relative">
+                            <button
+                                type="button"
+                                aria-expanded={socialOpen}
+                                aria-haspopup="true"
+                                onClick={() => setSocialOpen((open) => !open)}
+                                className={'flex h-full items-center gap-1 px-4 py-2 font-ui text-[1.05rem] font-semibold uppercase tracking-wider transition-colors '
+                                    + (socialOpen
+                                        ? 'bg-white text-vc-ink shadow-[inset_0_4px_0_#29f0e0]'
+                                        : 'bg-black/60 text-white/90 shadow-[inset_0_4px_0_rgba(255,255,255,0.08)] hover:bg-white/[0.15] hover:text-white')}
+                            >
+                                Social <ChevronDown className={'transition-transform ' + (socialOpen ? 'rotate-180' : '')} />
+                            </button>
+                            {socialOpen && (
+                                <div className="absolute right-0 top-full mt-3 animate-fadeInBottom">
+                                    <SocialMenu onPick={() => setSocialOpen(false)} />
+                                </div>
+                            )}
                         </li>
                     </ul>
-                </div>
+
+                    <Hud className="ml-auto hidden sm:flex md:ml-6" />
+
+                    <button
+                        type="button"
+                        className="ml-auto grid h-11 w-11 place-items-center border-[3px] border-white/80 bg-black/50 text-white sm:ml-4 md:hidden"
+                        aria-expanded={mobileOpen}
+                        aria-controls="mobile-menu"
+                        aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                        onClick={() => setMobileOpen((open) => !open)}
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            {mobileOpen
+                                ? <path strokeLinecap="square" strokeWidth="2.5" d="M6 6l12 12M18 6L6 18" />
+                                : <path strokeLinecap="square" strokeWidth="2.5" d="M4 6h16M4 12h10M4 18h16" />}
+                        </svg>
+                    </button>
+                </nav>
             </div>
-        </div>
+
+            {mobileOpen && (
+                <div id="mobile-menu" className="animate-fadeInBottom border-b-[3px] border-vc-ink bg-vc-ink/95 px-4 pb-6 pt-4 backdrop-blur-md md:hidden">
+                    <div className="flex justify-between bg-black px-4 py-1.5 font-ui text-sm font-semibold uppercase tracking-wider text-vc-pink">
+                        <span>Pause Menu</span>
+                        <span>Map</span>
+                    </div>
+                    <ul className="flex flex-col gap-[2px]">
+                        {tabs.map((tab) => (
+                            <li key={tab.label}>
+                                <Link href={tab.href} onClick={() => setMobileOpen(false)} className={'menu-row ' + (tab.match?.(pathname) ? '!bg-white !text-vc-ink' : '')}>
+                                    {tab.label}
+                                    <span aria-hidden="true">›</span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                    <div className="mt-4 flex justify-between bg-black px-4 py-1.5 font-ui text-sm font-semibold uppercase tracking-wider text-vc-teal">
+                        <span>Contacts</span>
+                        <span>{socials.length}/{socials.length}</span>
+                    </div>
+                    <ul className="flex flex-col gap-[2px]">
+                        {socials.map((social) => (
+                            <li key={social.label}>
+                                <a href={social.href} className="menu-row">
+                                    {social.label}
+                                    <span className="font-sans text-xs normal-case tracking-normal opacity-60">{social.handle}</span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
+        </header>
     );
 }
 

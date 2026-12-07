@@ -55,7 +55,7 @@ function quadTangent(p0, p1, p2, t) {
 }
 
 // A palm tree silhouette: tapered, curved trunk with notched rings and a crown
-// of drooping serrated fronds.
+// of drooping, feathery fronds.
 function palm(rand, { x, y, height, lean = 0, scale = 1, fill = INK }) {
   const top = [x + lean * height, y - height]
   const ctrl = [x + lean * height * 0.1, y - height * 0.55]
@@ -396,9 +396,9 @@ function skylineStrip() {
   const rand = seeded(42)
   const W = 1600, H = 260
   let body = skyline(rand, { x0: -20, x1: 1640, baseY: H, minH: 30, maxH: 200, fill: '#1a0833', windows: '#ffcf7a', windowChance: 0.1 })
-  body += palm(rand, { x: 160, y: H + 10, height: 240, lean: 0.2, scale: 0.85, fill: '#0e0420' })
-  body += palm(rand, { x: 1420, y: H + 10, height: 260, lean: -0.22, scale: 0.9, fill: '#0e0420' })
-  body += palm(rand, { x: 900, y: H + 10, height: 170, lean: 0.1, scale: 0.7, fill: '#0e0420' })
+  body += palm(rand, { x: 160, y: H + 10, height: 190, lean: 0.2, scale: 0.8, fill: '#0e0420' })
+  body += palm(rand, { x: 1420, y: H + 10, height: 205, lean: -0.22, scale: 0.85, fill: '#0e0420' })
+  body += palm(rand, { x: 900, y: H + 10, height: 140, lean: 0.1, scale: 0.65, fill: '#0e0420' })
   return svg(W, H, body, { preserve: 'xMidYMax slice' })
 }
 

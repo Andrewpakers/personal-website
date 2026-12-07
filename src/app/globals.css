@@ -3,33 +3,143 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --ink: 10 4 22;
+  --night: 18 8 39;
+  --pink: 255 79 154;
+  --teal: 41 240 224;
+  --cream: 255 244 224;
+  --nav-h: 4.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 1rem);
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-vc-night font-sans text-vc-cream antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 85% -10%, rgba(195, 33, 138, 0.22), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(107, 43, 217, 0.18), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  /* Film grain over everything, like the trailers. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: rgb(var(--pink));
+    color: rgb(var(--ink));
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--teal));
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar { width: 12px; }
+  ::-webkit-scrollbar-track { background: rgb(var(--ink)); }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#ff9a3c, #ff4f9a, #6b2bd9);
+    border: 3px solid rgb(var(--ink));
+    border-radius: 10px;
   }
 }
-li:active, li:hover, a:active, a:hover, summary:hover, summary:active {
-  background-color: rgba(var(--background-rgb), 0.1) !important;
-  color: rgba(var(--background-end-rgb)) !important;
+
+@layer components {
+  /* Thick black-bordered art panel, as on the box art and loading screens. */
+  .gta-panel {
+    @apply relative overflow-hidden border-[5px] border-vc-ink bg-vc-ink shadow-panel;
+  }
+
+  /* White HUD lettering with a hard black outline. */
+  .hud-text {
+    color: #fff;
+    text-shadow:
+      -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000,
+      0 3px 0 #000, 0 6px 12px rgba(0, 0, 0, 0.45);
+  }
+
+  .hud-text-sm {
+    color: #fff;
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 2px 0 #000;
+  }
+
+  .text-sunset {
+    @apply bg-sunset bg-clip-text text-transparent;
+  }
+
+  .neon-pink {
+    color: #ffe3f0;
+    text-shadow: 0 0 4px #fff, 0 0 10px #ff4f9a, 0 0 22px #ff4f9a, 0 0 42px #c3218a;
+  }
+
+  .neon-teal {
+    color: #e6fffc;
+    text-shadow: 0 0 4px #fff, 0 0 10px #29f0e0, 0 0 22px #29f0e0, 0 0 42px #1aa6b8;
+  }
+
+  .kicker {
+    @apply font-ui text-sm font-semibold uppercase tracking-[0.3em] text-vc-pink;
+  }
+
+  /* GTA-style menu list (interaction menu / pause menu rows). */
+  .menu-row {
+    @apply flex items-center justify-between gap-6 bg-black/70 px-4 py-2.5 font-ui text-lg font-semibold uppercase tracking-wide text-white transition-colors duration-100;
+  }
+  .menu-row:hover,
+  .menu-row:focus-visible {
+    @apply bg-white text-vc-ink outline-none;
+  }
+
+  /* Primary call-to-action button. */
+  .btn-vice {
+    @apply inline-flex items-center gap-3 border-[3px] border-vc-ink bg-vc-pink px-5 py-2.5 font-ui text-lg font-bold uppercase tracking-wider text-vc-ink shadow-[5px_5px_0_0_#0a0416] transition-all duration-150;
+  }
+  .btn-vice:hover {
+    @apply -translate-x-0.5 -translate-y-0.5 bg-vc-gold shadow-[8px_8px_0_0_#0a0416];
+  }
+  .btn-vice:active {
+    @apply translate-x-1 translate-y-1 shadow-[1px_1px_0_0_#0a0416];
+  }
+
+  .btn-ghost-vice {
+    @apply inline-flex items-center gap-3 border-[3px] border-white/80 bg-black/50 px-5 py-2.5 font-ui text-lg font-bold uppercase tracking-wider text-white backdrop-blur-sm transition-all duration-150;
+  }
+  .btn-ghost-vice:hover {
+    @apply border-white bg-white text-vc-ink;
+  }
+
+  /* Input prompt glyph, e.g. the little key in "Press [E] to ...". */
+  .keycap {
+    @apply inline-grid h-7 min-w-[1.75rem] place-items-center rounded-[5px] border-2 border-current px-1 font-ui text-sm font-bold leading-none;
+  }
+
+  /* Diagonal hatch used behind panels. */
+  .hatch {
+    background-image: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 7px);
+  }
+
+  .scanlines {
+    background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+  }
 }
 
-.imageCard {
-  /* box-shadow: 30px 35px 2px #52206b; */
-  filter: drop-shadow(10px 12px 0 #52206b);
-}
-
-body {
-  color: rgb(var(--foreground-rgb));
-  background: var(--background-end-rgb)
-}
-
-.menu-horizontal > li:not(.menu-title) > details > ul {
-  padding: 0;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
